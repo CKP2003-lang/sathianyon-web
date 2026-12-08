@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>หลังบ้าน | เสถียรยนต์</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style type="text/tailwindcss">
+    body { font-family: 'Prompt', sans-serif; }
+    .field { @apply mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base outline-none focus:border-red-600 focus:ring-2 focus:ring-red-200; }
+    .btn { @apply rounded-lg px-4 py-2 font-medium disabled:opacity-50; }
+    .btn-red { @apply btn bg-[#C8101A] text-white hover:bg-[#a50c15]; }
+    .btn-plain { @apply btn border border-slate-300 bg-white hover:bg-slate-100; }
+    label { @apply block text-sm text-slate-600; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+
+  <p id="demoBanner" class="hidden bg-amber-300 px-4 py-2 text-center text-sm font-medium text-amber-950">
+    โหมดทดลอง: ยังไม่ได้เชื่อมระบบ ข้อมูลที่แก้จะหายเมื่อรีเฟรช และไม่ขึ้นหน้าเว็บจริง
+  </p>
+
+  <!-- เข้าสู่ระบบ -->
+  <section id="loginView" class="mx-auto hidden max-w-sm px-4 py-16">
+    <form id="loginForm" class="space-y-4 rounded-2xl bg-white p-6 shadow">
+      <h1 class="text-xl font-bold text-[#C8101A]">หลังบ้านเสถียรยนต์</h1>
+      <label>อีเมล<input name="email" type="email" autocomplete="username" required class="field"></label>
+      <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password" required class="field"></label>
+      <p id="loginError" class="text-sm text-red-600" role="alert"></p>
+      <button class="btn-red w-full">เข้าสู่ระบบ</button>
+    </form>
+  </section>
+
+  <!-- หน้าหลัก -->
+  <div id="appView" class="hidden">
+    <header class="bg-[#B00C14] text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <h1 class="text-lg font-semibold">หลังบ้านเสถียรยนต์</h1>
+        <div class="flex gap-2 text-sm">
+          <a href="index.html" class="rounded-lg border border-white/40 px-3 py-1.5 hover:bg-white/10">ดูหน้าเว็บ</a>
+          <button id="logoutButton" type="button" class="rounded-lg border border-white/40 px-3 py-1.5 hover:bg-white/10">ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-5">
+      <div id="stats" class="grid grid-cols-2 gap-3 md:grid-cols-4"></div>
+      <div id="money" class="mt-3 grid gap-3 sm:grid-cols-3"></div>
+
+      <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+        <input id="search" type="search" placeholder="ค้นหารุ่น ทะเบียน ชื่อหรือเบอร์ลูกค้า" aria-label="ค้นหา" class="field !mt-0 flex-1">
+        <select id="stockFilter" aria-label="สถานะ" class="field !mt-0 sm:w-48"></select>
+        <button id="addButton" type="button" class="btn-red whitespace-nowrap">+ เพิ่มรถ</button>
+        <button id="csvButton" type="button" class="btn-plain whitespace-nowrap">โหลด Excel (CSV)</button>
+      </div>
+
+      <p id="message" class="mt-3 text-sm text-red-600" role="alert"></p>
+      <div id="list" class="mt-3 space-y-3"></div>
+    </main>
+  </div>
+
+  <!-- ฟอร์มเพิ่ม/แก้รถ -->
+  <dialog id="editor" class="w-[min(46rem,96vw)] rounded-2xl p-0 shadow-2xl backdrop:bg-black/60">
+    <form id="carForm" class="p-5">
+      <h2 id="editorTitle" class="text-xl font-bold text-[#C8101A]"></h2>
+
+      <h3 class="mt-4 font-semibold">ข้อมูลที่ลูกค้าเห็น</h3>
+      <div class="mt-2 grid gap-3 sm:grid-cols-2">
+        <label class="sm:col-span-2">รุ่นรถ *<input name="name" required class="field"></label>
+        <label>ประเภท<select name="type" class="field"><option value="pickup">รถกระบะ</option><option value="sedan">รถเก๋ง</option><option value="suv">รถ SUV/PPV</option></select></label>
+        <label>ปีรถ (ค.ศ.) *<input name="year" type="number" min="1980" max="2100" required class="field"></label>
+        <label>ราคาขาย (บาท) *<input name="price" type="number" min="0" required class="field"></label>
+        <label>ราคาเดิม (ถ้าลด)<input name="old_price" type="number" min="0" class="field"></label>
+        <label>เลขไมล์ (กม.)<input name="mileage" type="number" min="0" class="field"></label>
+        <label>เกียร์<input name="gear" class="field" list="gears"></label>
+        <label>เชื้อเพลิง<input name="fuel" class="field" list="fuels"></label>
+        <label>เครื่องยนต์<input name="engine" class="field"></label>
+        <label>สี<input name="color" class="field"></label>
+        <label>สถานะ<select name="stock" class="field"></select></label>
+        <label>ป้ายบนรูป<select name="badge" class="field"><option value="">ไม่มี</option><option value="new">เข้าใหม่</option><option value="sale">ลดราคา</option><option value="free">ฟรีดาวน์</option></select></label>
+        <label class="sm:col-span-2">รายละเอียด<textarea name="detail" rows="2" class="field"></textarea></label>
+        <div class="sm:col-span-2">
+          <label>รูปรถ (รูปแรกเป็นรูปปก)<input id="photoInput" type="file" accept="image/*" multiple class="field"></label>
+          <div id="photoList" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <h3 class="mt-5 font-semibold">ข้อมูลในร้าน <span class="text-sm font-normal text-slate-500">(ลูกค้าไม่เห็น)</span></h3>
+      <div class="mt-2 grid gap-3 rounded-xl bg-slate-100 p-3 sm:grid-cols-2">
+        <label>ทะเบียนรถ<input name="plate" class="field"></label>
+        <label>ทุนซื้อเข้า<input name="cost" type="number" min="0" class="field"></label>
+        <label>ค่าซ่อม/แต่ง<input name="repair" type="number" min="0" class="field"></label>
+        <label>ราคาที่ขายได้จริง<input name="sold_price" type="number" min="0" class="field"></label>
+        <label>วันที่ขาย<input name="sold_date" type="date" class="field"></label>
+        <label>ชื่อลูกค้า<input name="customer_name" class="field"></label>
+        <label>เบอร์ลูกค้า<input name="customer_phone" type="tel" class="field"></label>
+        <label class="sm:col-span-2">บันทึก (มัดจำ ไฟแนนซ์ ฯลฯ)<textarea name="note" rows="2" class="field"></textarea></label>
+      </div>
+
+      <datalist id="gears"><option value="ธรรมดา"><option value="อัตโนมัติ"></datalist>
+      <datalist id="fuels"><option value="ดีเซล"><option value="เบนซิน"><option value="ไฮบริด"></datalist>
+
+      <p id="formError" class="mt-3 text-sm text-red-600" role="alert"></p>
+      <div class="mt-4 flex flex-wrap justify-between gap-3">
+        <button id="deleteButton" type="button" class="btn text-red-600 hover:bg-red-50">ลบรถคันนี้</button>
+        <div class="ml-auto flex gap-2">
+          <button id="cancelButton" type="button" class="btn-plain">ยกเลิก</button>
+          <button id="saveButton" class="btn-red">บันทึก</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -14,7 +14,7 @@ const DEFAULT_MONTHS = 84;
    ข้อมูลที่ยังไม่รู้ให้ใส่ null เว็บจะแสดงว่า "สอบถาม"
    img: พาธรูปรถจริง (รูปปก) · photos: รูปเพิ่มเติม · fit: 'contain' สำหรับรูปแนวตั้ง
    ========================================================= */
-const CARS = [
+let CARS = [
   { id: 'dmax-2018', fuel: 'ดีเซล', name: 'Isuzu D-Max 1.9 Ddi Blue Power', type: 'pickup', year: 2018, mileage: null, gear: 'ธรรมดา 6 สปีด', price: 349000, status: 'new',
     img: 'images/dmax-2018.jpg', fit: 'contain', engine: 'ดีเซล 1.9 ลิตร 150 แรงม้า', color: 'เทา',
     detail: 'กระบะประหยัดน้ำมัน อะไหล่หาง่าย เหมาะกับงานและการเดินทางทุกวัน' },
@@ -55,9 +55,9 @@ const startingMonthly = (car) => calculateLoan(car.price, 0, DEFAULT_RATE, DEFAU
 const photoBlock = (car, width) => `
   <div class="car-photo">
     <span class="fallback">${car.name}</span>
-    <img src="${photo(car.img, width)}" class="${car.fit === 'contain' ? 'is-contain' : ''}" alt="${car.name}" loading="lazy" onerror="this.remove()">
+    ${car.img ? `<img src="${photo(car.img, width)}" class="${car.fit === 'contain' ? 'is-contain' : ''}" alt="${car.name}" loading="lazy" onerror="this.remove()">` : ''}
     ${car.status ? `<span class="badge badge-${car.status}">${STATUS_NAMES[car.status]}</span>` : ''}
-    ${isLocal(car.img) ? '' : '<span class="photo-note">ภาพประกอบ</span>'}
+    ${!car.img || isLocal(car.img) ? '' : '<span class="photo-note">ภาพประกอบ</span>'}
   </div>`;
 
 /* =========================================================
@@ -108,7 +108,7 @@ const modal = $('#carModal');
 function openModal(car) {
   const specs = [
     ['ปีรถ', car.year], ['เลขไมล์', mileageText(car)], ['เกียร์', car.gear ?? 'สอบถาม'],
-    ['เชื้อเพลิง', car.fuel ?? 'สอบถาม'], ['เครื่องยนต์', car.engine], ['สี', car.color], ['ประเภท', TYPE_NAMES[car.type]]
+    ['เชื้อเพลิง', car.fuel ?? 'สอบถาม'], ['เครื่องยนต์', car.engine ?? 'สอบถาม'], ['สี', car.color ?? 'สอบถาม'], ['ประเภท', TYPE_NAMES[car.type]]
   ];
   const reserved = car.status === 'reserved';
 
@@ -235,9 +235,6 @@ function updateLoan() {
   [priceRange, downRange, rateRange].forEach(paintRange);
 }
 
-$('#loanCar').insertAdjacentHTML('beforeend',
-  CARS.map((car) => `<option value="${car.id}">${car.name} (${car.year}) — ฿${money(car.price)}</option>`).join(''));
-
 $('#loanCar').addEventListener('change', (event) => {
   const car = CARS.find((c) => c.id === event.target.value);
   if (car) loanPrice.value = car.price;
@@ -295,12 +292,44 @@ $('#openStatus').classList.add(...(isOpen ? ['bg-green-500/20', 'text-green-300'
 
 $('#year').textContent = new Date().getFullYear() + 543;
 
-// ค่าเริ่มต้น
+/* =========================================================
+   โหลดรถจากระบบหลังบ้าน (ถ้าตั้งค่าใน config.js) แล้วค่อยแสดงผล
+   ========================================================= */
+// ตัดอักขระที่ทำให้ HTML เพี้ยนออกจากข้อความที่กรอกในหลังบ้าน
+const clean = (text) => text == null ? null : String(text).replace(/[<>]/g, '').replace(/"/g, '”');
+
+function fromDatabase(row) {
+  const photos = row.photos.map(clean);
+  return {
+    id: row.id, name: clean(row.name), type: row.type, year: row.year, price: row.price, oldPrice: row.old_price,
+    mileage: row.mileage, gear: clean(row.gear), fuel: clean(row.fuel), engine: clean(row.engine), color: clean(row.color),
+    detail: clean(row.detail) ?? '', status: row.stock === 'reserved' ? 'reserved' : row.badge,
+    img: photos[0], photos: photos.length > 1 ? photos : null, fit: row.fit
+  };
+}
+
+async function loadCars() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return;
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/cars?select=*&stock=in.(available,reserved)&order=created_at.desc`,
+      { headers: { apikey: SUPABASE_KEY }, signal: AbortSignal.timeout(6000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    CARS = (await response.json()).map(fromDatabase);
+    $('#priceNote')?.remove();
+  } catch (error) {
+    console.warn('โหลดข้อมูลรถไม่ได้ ใช้ข้อมูลสำรองในไฟล์แทน', error);
+  }
+}
+
 loanRate.value = DEFAULT_RATE;
-$('#loanCar').value = CARS[0].id;
-loanPrice.value = CARS[0].price;
-updateLoan();
-renderCars();
+loadCars().then(() => {
+  $('#loanCar').insertAdjacentHTML('beforeend',
+    CARS.map((car) => `<option value="${car.id}">${car.name} (${car.year}) — ฿${money(car.price)}</option>`).join(''));
+  $('#loanCar').value = CARS[0]?.id ?? '';
+  loanPrice.value = CARS[0]?.price ?? 300000;
+  updateLoan();
+  renderCars();
+});
 
 // Navbar เบลอพื้นหลังเมื่อเลื่อนลง
 const onScroll = () => $('#siteHeader').classList.toggle('is-scrolled', window.scrollY > 20);
