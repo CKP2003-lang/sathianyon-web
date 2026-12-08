@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เสถียรยนต์ รถยนต์มือสอง กาฬสินธุ์ | ฟรีดาวน์ ออกรถง่าย</title>
+  <meta name="description" content="เสถียรยนต์ รถยนต์มือสอง กาฬสินธุ์ รถบ้านคัดเกรด ฟรีดาวน์ อนุมัติไว ส่งรถทั่วภาคอีสาน โทร 081-872-1283">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 700: '#d6252c', 800: '#8f1218', 900: '#a8151b', 950: '#6e0b10' },
+            gold: { 300: '#ffeaa0', 400: '#ffdd6b', 500: '#e0a526' },
+            cta: { 500: '#d6252c', 600: '#c11c23' }
+          },
+          fontFamily: { sans: ['Prompt', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ไอคอนที่ใช้ซ้ำ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.3 1.1l-2.2 2.1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .6 0 .9l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2-3.2 2-4.7C22 6.600 17.5 3 12 3z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.700 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  </svg>
+
+  <!-- 1. Navbar -->
+  <header class="sticky top-0 z-40 bg-brand-900/95 text-white shadow-lg backdrop-blur">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+      <a href="#home" class="flex min-w-0 items-center gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white text-xl font-bold text-brand-700">ส</span>
+        <span class="min-w-0 leading-tight">
+          <span class="block truncate text-lg font-semibold">เสถียรยนต์</span>
+          <span class="block truncate text-xs text-red-100">รถยนต์มือสอง กาฬสินธุ์</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-6 text-sm lg:flex">
+        <li><a class="nav-link" href="#home">หน้าแรก</a></li>
+        <li><a class="nav-link" href="#cars">รถทั้งหมด</a></li>
+        <li><a class="nav-link" href="#calculator">คำนวณค่างวด</a></li>
+        <li><a class="nav-link" href="#reviews">รีวิวลูกค้า</a></li>
+        <li><a class="nav-link" href="#contact">ติดต่อเรา</a></li>
+      </ul>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <a href="tel:0818721283" class="btn-cta px-3 py-2 text-sm" aria-label="โทร 081-872-1283">
+          <svg class="h-4 w-4"><use href="#i-phone"/></svg>
+          <span class="hidden sm:inline">081-872-1283</span>
+          <span class="sm:hidden">โทร</span>
+        </a>
+        <button id="menuButton" type="button" class="rounded-lg p-2 hover:bg-white/10 lg:hidden" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <ul id="mobileMenu" class="hidden border-t border-white/10 px-4 py-2 lg:hidden">
+      <li><a class="block py-2.5" href="#home">หน้าแรก</a></li>
+      <li><a class="block py-2.5" href="#cars">รถทั้งหมด</a></li>
+      <li><a class="block py-2.5" href="#calculator">คำนวณค่างวด</a></li>
+      <li><a class="block py-2.5" href="#reviews">รีวิวลูกค้า</a></li>
+      <li><a class="block py-2.5" href="#contact">ติดต่อเรา</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- 2. Hero -->
+    <section id="home" class="hero text-white">
+      <div class="mx-auto max-w-7xl px-4 py-20 md:py-32">
+        <div class="max-w-2xl">
+          <p class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/50 bg-brand-950/60 px-4 py-1.5 text-sm">
+            <span class="tracking-wider text-gold-400" aria-hidden="true">★★★★★</span>
+            <span>การันตี <strong class="text-gold-300">รีวิว 5.0 ดาว</strong> จากลูกค้าจริง</span>
+          </p>
+          <h1 class="mt-5 text-3xl font-bold leading-snug sm:text-4xl md:text-5xl md:leading-snug">
+            <span class="inline-block">รถมือสองคัดเกรด</span> <span class="inline-block">กาฬสินธุ์</span>
+            <span class="block text-gold-400"><span class="inline-block">ฟรีดาวน์</span> <span class="inline-block">ออกรถง่าย</span></span>
+            <span class="block">ได้รถชัวร์</span>
+          </h1>
+          <p class="mt-4 text-lg text-red-50">รถบ้านคัดเกรด สภาพนางฟ้า อนุมัติไว พร้อมบริการส่งรถทั่วภาคอีสาน</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#cars" class="btn-cta px-7 py-3.5 text-lg">ดูรถทั้งหมด</a>
+            <button type="button" class="btn-line js-line px-6 py-3.5">
+              <svg class="h-5 w-5"><use href="#i-chat"/></svg> แอด LINE
+            </button>
+            <a href="tel:0818721283" class="btn-outline px-6 py-3.5">
+              <svg class="h-5 w-5"><use href="#i-phone"/></svg> โทรปรึกษาไฟแนนซ์
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 bg-brand-950/80">
+        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 py-4 text-sm md:grid-cols-4">
+          <li class="feature"><svg><use href="#i-check"/></svg> รถบ้านคัดเกรด</li>
+          <li class="feature"><svg><use href="#i-check"/></svg> ฟรีดาวน์</li>
+          <li class="feature"><svg><use href="#i-check"/></svg> อนุมัติไว</li>
+          <li class="feature"><svg><use href="#i-check"/></svg> ส่งรถทั่วอีสาน</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. แคตตาล็อกรถ -->
+    <section id="cars" class="section mx-auto max-w-7xl px-4">
+      <div class="text-center">
+        <h2 class="section-title">รถทั้งหมด</h2>
+        <p class="mt-2 text-slate-500">เลือกคันที่ใช่ แล้วกดดูสเปกแบบเต็มได้เลย</p>
+        <p class="mt-1 text-xs text-slate-400">* ข้อมูลรถ ราคา และภาพเป็นตัวอย่างประกอบ กรุณาสอบถามรถที่มีจริงกับทางร้าน</p>
+      </div>
+
+      <form id="filterForm" class="mt-8 grid gap-3 rounded-2xl bg-white p-4 shadow-md md:grid-cols-[2fr_1fr_1fr_auto]">
+        <label class="field-label">ค้นหาชื่อรุ่น
+          <input id="searchInput" type="search" class="field" placeholder="เช่น D-Max, Fortuner" autocomplete="off">
+        </label>
+        <label class="field-label">ประเภทรถ
+          <select id="typeFilter" class="field">
+            <option value="all">ทั้งหมด</option>
+            <option value="pickup">รถกระบะ</option>
+            <option value="sedan">รถเก๋ง</option>
+            <option value="suv">รถ SUV/PPV</option>
+          </select>
+        </label>
+        <label class="field-label">ช่วงราคา
+          <select id="priceFilter" class="field">
+            <option value="">ทุกราคา</option>
+            <option value="0-400000">ไม่เกิน 400,000</option>
+            <option value="400001-600000">400,001 – 600,000</option>
+            <option value="600001-800000">600,001 – 800,000</option>
+            <option value="800001-99999999">มากกว่า 800,000</option>
+          </select>
+        </label>
+        <button type="reset" class="self-end rounded-lg border border-slate-300 px-4 py-2.5 text-sm hover:bg-slate-100">ล้างตัวกรอง</button>
+      </form>
+
+      <p id="resultCount" class="mt-4 text-sm text-slate-500" aria-live="polite"></p>
+      <div id="carGrid" class="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 py-14 text-center">
+        <p class="text-lg font-medium">ไม่พบรถที่ตรงกับเงื่อนไข</p>
+        <p class="mt-1 text-slate-500">ลองปรับตัวกรอง หรือโทร <a class="font-semibold text-cta-600" href="tel:0818721283">081-872-1283</a> ให้เราช่วยหารถให้</p>
+      </div>
+    </section>
+
+    <!-- 4. คำนวณค่างวด -->
+    <section id="calculator" class="section bg-brand-900 text-white">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="section-title !text-white">คำนวณค่างวดเบื้องต้น</h2>
+          <p class="mt-2 text-red-100">ปรับเงินดาวน์ ระยะเวลาผ่อน และดอกเบี้ย เห็นผลทันที</p>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-5">
+          <form id="loanForm" class="space-y-5 rounded-2xl bg-white p-5 text-slate-800 shadow-xl md:p-7 lg:col-span-3" novalidate>
+            <label class="field-label">เลือกรุ่นรถ
+              <select id="loanCar" class="field">
+                <option value="">— กรอกราคาเอง —</option>
+              </select>
+            </label>
+            <label class="field-label">ราคารถ (บาท)
+              <input id="loanPrice" type="number" class="field" min="0" step="1000" inputmode="numeric">
+            </label>
+
+            <div>
+              <div class="flex items-center justify-between text-sm font-medium">
+                <label for="downRange">เงินดาวน์</label>
+                <output id="downPercentLabel" class="font-semibold text-cta-600">0%</output>
+              </div>
+              <input id="downRange" type="range" min="0" max="30" step="1" value="0" class="mt-2 w-full accent-red-600">
+              <div class="flex justify-between text-xs text-slate-400"><span>0%</span><span>30%</span></div>
+              <label class="field-label mt-2">หรือกรอกจำนวนเงินดาวน์ (บาท)
+                <input id="downAmount" type="number" class="field" min="0" step="1000" value="0" inputmode="numeric">
+              </label>
+            </div>
+
+            <fieldset>
+              <legend class="text-sm font-medium">ระยะเวลาผ่อน (งวด)</legend>
+              <div class="mt-2 grid grid-cols-4 gap-2">
+                <label class="term"><input type="radio" name="months" value="48"><span>48</span></label>
+                <label class="term"><input type="radio" name="months" value="60"><span>60</span></label>
+                <label class="term"><input type="radio" name="months" value="72"><span>72</span></label>
+                <label class="term"><input type="radio" name="months" value="84" checked><span>84</span></label>
+              </div>
+            </fieldset>
+
+            <label class="field-label">อัตราดอกเบี้ยต่อปี (% แบบคงที่)
+              <input id="loanRate" type="number" class="field" min="0" max="30" step="0.05" inputmode="decimal">
+            </label>
+          </form>
+
+          <div class="flex flex-col justify-center rounded-2xl border border-white/25 bg-brand-950 p-7 text-center lg:col-span-2" aria-live="polite">
+            <p class="text-sm text-red-100">ยอดจัดไฟแนนซ์</p>
+            <p class="mt-1 text-3xl font-semibold"><span id="resultFinance">0</span> <span class="text-base font-normal">บาท</span></p>
+            <hr class="my-6 border-white/10">
+            <p class="text-sm text-red-100">ค่างวดต่อเดือนโดยประมาณ</p>
+            <p class="mt-1 text-5xl font-bold text-gold-400" id="resultMonthly">0</p>
+            <p class="text-sm">บาท / เดือน</p>
+            <dl class="mt-6 space-y-1 text-sm text-red-100">
+              <div class="flex justify-between"><dt>ดอกเบี้ยรวม</dt><dd id="resultInterest">0</dd></div>
+              <div class="flex justify-between"><dt>ยอดผ่อนรวม</dt><dd id="resultTotal">0</dd></div>
+            </dl>
+            <a href="tel:0818721283" class="btn-cta mt-6 px-5 py-3">โทรเช็กยอดจัดจริง</a>
+            <p class="mt-4 text-xs leading-relaxed text-red-200">* เป็นการประมาณการแบบดอกเบี้ยคงที่ ยังไม่รวม VAT ประกัน และค่าธรรมเนียม ยอดจัดและอัตราดอกเบี้ยจริงขึ้นอยู่กับการพิจารณาของไฟแนนซ์</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ความน่าเชื่อถือ และรีวิว -->
+    <section id="reviews" class="section mx-auto max-w-7xl px-4">
+      <div class="text-center">
+        <h2 class="section-title">ทำไมต้องเสถียรยนต์</h2>
+        <p class="mt-2 text-slate-500">ซื้อรถมือสองอย่างมั่นใจ ตรงไปตรงมา</p>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="trust-card">
+          <span class="trust-icon"><svg><use href="#i-check"/></svg></span>
+          <h3>ตรวจสภาพก่อนส่งมอบ</h3>
+          <p>เช็กเครื่องยนต์ ช่วงล่าง และระบบไฟ ให้พร้อมใช้งานก่อนถึงมือลูกค้า</p>
+        </article>
+        <article class="trust-card">
+          <span class="trust-icon"><svg><use href="#i-check"/></svg></span>
+          <h3>ไม่ชนหนัก ไม่จมน้ำ</h3>
+          <p>คัดเฉพาะรถบ้านสภาพดี ไม่มีประวัติชนหนักหรือน้ำท่วม</p>
+        </article>
+        <article class="trust-card">
+          <span class="trust-icon"><svg><use href="#i-check"/></svg></span>
+          <h3>รับประกันหลังการขาย</h3>
+          <p>ดูแลต่อเนื่องหลังออกรถ สอบถามเงื่อนไขการรับประกันได้ที่ร้าน</p>
+        </article>
+      </div>
+
+      <div class="mt-14 text-center">
+        <p class="text-5xl font-bold text-brand-900">5.0</p>
+        <p class="text-2xl tracking-widest text-gold-500" aria-label="5 ดาว">★★★★★</p>
+        <h3 class="mt-1 text-xl font-semibold">เสียงจากลูกค้า</h3>
+        <p class="text-xs text-slate-400">* ข้อความด้านล่างเป็นตัวอย่างการแสดงผลรีวิว</p>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <figure class="review">
+          <p class="stars" aria-label="5 ดาว">★★★★★</p>
+          <blockquote>"รถสภาพดีมาก ตรงตามที่บอก พนักงานพูดจาเป็นกันเอง ออกรถไวกว่าที่คิดครับ"</blockquote>
+          <figcaption>ลูกค้าตัวอย่าง · อ.ยางตลาด</figcaption>
+        </figure>
+        <figure class="review">
+          <p class="stars" aria-label="5 ดาว">★★★★★</p>
+          <blockquote>"ฟรีดาวน์จริง ช่วยเดินเรื่องไฟแนนซ์ให้หมด ได้กระบะไปทำสวนสมใจเลยค่ะ"</blockquote>
+          <figcaption>ลูกค้าตัวอย่าง · อ.เมืองกาฬสินธุ์</figcaption>
+        </figure>
+        <figure class="review">
+          <p class="stars" aria-label="5 ดาว">★★★★★</p>
+          <blockquote>"อยู่ต่างจังหวัด ร้านมาส่งรถให้ถึงบ้าน ประทับใจบริการครับ"</blockquote>
+          <figcaption>ลูกค้าตัวอย่าง · จ.ขอนแก่น</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer และแผนที่ -->
+  <footer id="contact" class="bg-brand-950 pb-40 pt-14 text-red-100 md:pb-28">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-semibold text-white">เสถียรยนต์ รถยนต์มือสอง กาฬสินธุ์</h2>
+        <ul class="mt-5 space-y-4">
+          <li class="flex gap-3"><svg class="mt-1 h-5 w-5 shrink-0 text-white"><use href="#i-pin"/></svg><span>234 หมู่ 5 อำเภอยางตลาด จังหวัดกาฬสินธุ์</span></li>
+          <li class="flex gap-3">
+            <svg class="mt-1 h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>เปิดทุกวัน 08:00 – 17:00 น. <span id="openStatus" class="ml-1 rounded-full px-2 py-0.5 text-xs"></span></span>
+          </li>
+          <li class="flex gap-3"><svg class="mt-1 h-5 w-5 shrink-0 text-white"><use href="#i-phone"/></svg><a class="hover:text-white" href="tel:0818721283">081-872-1283</a></li>
+        </ul>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a class="btn-cta px-5 py-3" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=16.4054937,103.4439285">
+            <svg class="h-5 w-5"><use href="#i-pin"/></svg> เปิด Google Maps นำทาง
+          </a>
+          <button type="button" class="btn-line js-line px-5 py-3"><svg class="h-5 w-5"><use href="#i-chat"/></svg> ทักแชท LINE</button>
+        </div>
+      </div>
+      <iframe title="แผนที่ร้านเสถียรยนต์ อ.ยางตลาด" class="h-72 w-full rounded-2xl border-0 lg:h-full lg:min-h-[18rem]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=16.4054937,103.4439285&hl=th&z=15&output=embed"></iframe>
+    </div>
+    <p class="mt-10 border-t border-white/10 px-4 pt-6 text-center text-xs text-red-200">© <span id="year"></span> เสถียรยนต์ รถยนต์มือสอง กาฬสินธุ์</p>
+  </footer>
+
+  <!-- ปุ่มลอย -->
+  <div class="fixed bottom-4 right-4 z-30 flex flex-col gap-3">
+    <button type="button" class="fab js-line bg-[#06c755]" aria-label="ทักแชท LINE"><svg class="h-7 w-7"><use href="#i-chat"/></svg></button>
+    <a href="tel:0818721283" class="fab fab-pulse bg-cta-500" aria-label="โทร 081-872-1283"><svg class="h-7 w-7"><use href="#i-phone"/></svg></a>
+  </div>
+
+  <!-- Modal รายละเอียดรถ -->
+  <dialog id="carModal" class="car-modal" aria-labelledby="modalTitle">
+    <div id="modalContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" popover="manual"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
