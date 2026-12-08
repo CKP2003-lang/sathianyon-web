@@ -1,103 +1,218 @@
-/* สไตล์เสริมจาก Tailwind (เขียนเป็น CSS ปกติ เปิดไฟล์ได้ทันที) */
+/* ธีมตามโพสต์ของร้าน: แดงริบบิ้น #C8101A · แดงไล่ส้ม #E01B22 → #F4631E · ขาว */
 
-section[id], footer[id] { scroll-margin-top: 4rem; }
-.section { padding-top: 4rem; padding-bottom: 4rem; }
-.section-title { font-size: 1.875rem; line-height: 1.4; font-weight: 700; color: #a8151b; }
+html { scroll-behavior: smooth; }
+section[id], footer[id] { scroll-margin-top: 4.5rem; }
 
-.nav-link { padding: .25rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-.nav-link:hover { border-color: #fff; }
+/* ---------- Navbar ---------- */
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 40; background: linear-gradient(rgba(143,10,17,.7), rgba(143,10,17,0)); border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s, box-shadow .3s; }
+.site-header.is-scrolled, .site-header.is-open { background: rgba(176,12,20,.95); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: rgba(255,255,255,.22); box-shadow: 0 10px 30px rgba(60,8,12,.25); }
+.logo-mark { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: .9rem; border: 1px solid rgba(255,255,255,.6); background: #2B0B0E; color: #D4AF37; font-size: 1.35rem; font-weight: 700; }
+.nav-link { position: relative; display: inline-block; padding: .4rem 0; transition: color .2s; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: #D4AF37; transition: width .25s; }
+.nav-link:hover { color: #fff; }
+.nav-link:hover::after { width: 100%; }
 
+/* ---------- Hero ---------- */
 .hero {
-  background-color: #a8151b;
+  display: flex; align-items: center; min-height: 100vh; min-height: 100svh;
+  background-color: #8f0a11;
   background-image:
-    linear-gradient(100deg, rgba(168,21,27,.97) 0%, rgba(214,37,44,.9) 50%, rgba(214,37,44,.45) 100%),
-    url("https://images.unsplash.com/photo-1515661601451-281ea60d99f0?auto=format&fit=crop&w=1800&q=75");
-  background-size: cover;
-  background-position: center;
+    linear-gradient(180deg, rgba(143,10,17,.2) 0%, rgba(143,10,17,0) 55%, #8f0a11 100%),
+    linear-gradient(95deg, rgba(150,8,16,.97) 0%, rgba(190,18,26,.85) var(--hero-mid, 42%), rgba(244,99,30,var(--hero-end, .12)) 100%),
+    url("https://images.unsplash.com/photo-1694025881942-b752102cee95?auto=format&fit=crop&w=1800&q=70");
+  background-size: cover; background-position: center;
 }
+.guarantee { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.1); color: #f1e5bd; font-size: .875rem; }
+.guarantee > span:first-child, .guarantee strong { color: #D4AF37; }
+.gold-text { background: linear-gradient(100deg, #c9a42f, #f3dc8b 45%, #D4AF37); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat { padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.stat i { color: #D4AF37; }
+.stat b { display: block; margin-top: .5rem; color: #fff; font-size: 1.35rem; font-weight: 600; line-height: 1.5; }
+.stat span { display: block; color: #cbd5e1; font-size: .8rem; font-weight: 300; }
 
-/* ปุ่ม */
-.btn-cta, .btn-line, .btn-outline {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  border-radius: .6rem; font-weight: 600; transition: background-color .2s, transform .2s;
-}
-.btn-cta { background: #d6252c; color: #fff; box-shadow: 0 6px 16px rgba(214,37,44,.3); }
-.btn-cta:hover { background: #a8151b; transform: translateY(-1px); }
-/* บนพื้นแดงใช้ปุ่มขาวตัวอักษรแดง */
-header .btn-cta, .hero .btn-cta, #calculator .btn-cta, footer .btn-cta { background: #fff; color: #c11c23; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
-header .btn-cta:hover, .hero .btn-cta:hover, #calculator .btn-cta:hover, footer .btn-cta:hover { background: #ffe9ea; }
+/* ---------- หัวข้อและกล่อง ---------- */
+.section { padding-top: 5rem; padding-bottom: 5rem; }
+.eyebrow { color: #a8861f; font-size: .75rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+.bg-slatedark .eyebrow, .site-footer .eyebrow { color: #D4AF37; }
+.section-title { margin-top: .35rem; color: #2B0B0E; font-size: 1.75rem; font-weight: 700; line-height: 1.45; }
+.section-sub { margin-top: .4rem; color: #64748b; }
+@media (min-width: 768px) { .section-title { font-size: 2.25rem; } }
+.panel { background: #fff; border: 1px solid #eef2f7; border-radius: 1.25rem; box-shadow: 0 20px 45px -22px rgba(60,8,12,.22); }
+
+/* ---------- ปุ่ม ---------- */
+.btn-cta, .btn-line, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border-radius: .9rem; font-weight: 600; transition: transform .2s, background-color .2s, filter .2s; }
+.btn-cta { background: #F59E0B; color: #2B0B0E; box-shadow: 0 10px 24px -8px rgba(224,27,34,.55); }
+.btn-cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .btn-line { background: #06c755; color: #fff; }
-.btn-line:hover { background: #05a847; transform: translateY(-1px); }
-.btn-outline { border: 1px solid #fff; color: #fff; }
-.btn-outline:hover { background: rgba(255,255,255,.15); }
+.btn-line:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.btn-line.is-facebook, .fab-chat.is-facebook { background: #0866ff; }
+.btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(255,255,255,.05); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
 
-.feature { display: flex; align-items: center; justify-content: center; gap: .5rem; }
-.feature svg { width: 1rem; height: 1rem; color: #fff; flex-shrink: 0; }
+/* ---------- ฟอร์ม ---------- */
+.field-label { display: block; color: #3D1115; font-size: .875rem; font-weight: 500; }
+.field { display: block; width: 100%; margin-top: .4rem; padding: .7rem .9rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #F8FAFC; color: #2B0B0E; font-size: 1rem; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
+.field:focus { outline: none; border-color: #D4AF37; background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.field-big { font-size: 1.35rem; font-weight: 600; }
+.pill { padding: .15rem .75rem; border-radius: 999px; background: #2B0B0E; color: #D4AF37; font-weight: 600; }
 
-/* ฟอร์ม */
-.field-label { display: block; font-size: .875rem; font-weight: 500; }
-.field {
-  display: block; width: 100%; margin-top: .35rem; padding: .6rem .75rem;
-  border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; color: #1e293b;
-  font-size: 1rem; font-weight: 400;
-}
-.field:focus { outline: 2px solid #d6252c; border-color: transparent; }
+/* แถบเลื่อน (--fill ตั้งจาก JavaScript) */
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 1.75rem; margin-top: .5rem; background: transparent; cursor: pointer; --fill: 0%; }
+.range::-webkit-slider-runnable-track { height: .45rem; border-radius: 999px; background: linear-gradient(90deg, #F59E0B var(--fill), #e2e8f0 var(--fill)); }
+.range::-moz-range-track { height: .45rem; border-radius: 999px; background: #e2e8f0; }
+.range::-moz-range-progress { height: .45rem; border-radius: 999px; background: #F59E0B; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin-top: -.525rem; border-radius: 999px; background: #2B0B0E; border: 3px solid #D4AF37; box-shadow: 0 4px 10px rgba(60,8,12,.3); }
+.range::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border-radius: 999px; background: #2B0B0E; border: 3px solid #D4AF37; }
+.range:focus-visible { outline: 2px solid #D4AF37; border-radius: 999px; }
+.range-scale { display: flex; justify-content: space-between; color: #94a3b8; font-size: .72rem; }
 
-.term input { position: absolute; opacity: 0; pointer-events: none; }
 .term { position: relative; cursor: pointer; }
-.term span { display: block; text-align: center; padding: .55rem 0; border: 1px solid #cbd5e1; border-radius: .5rem; font-weight: 500; }
-.term input:checked + span { background: #d6252c; border-color: #d6252c; color: #fff; }
-.term input:focus-visible + span { outline: 2px solid #d6252c; outline-offset: 2px; }
+.term input { position: absolute; opacity: 0; pointer-events: none; }
+.term span { display: block; padding: .65rem 0; text-align: center; border-radius: .8rem; font-weight: 600; color: #64748b; transition: background-color .2s, color .2s; }
+.term input:checked + span { background: #2B0B0E; color: #D4AF37; box-shadow: 0 6px 14px rgba(60,8,12,.25); }
+.term input:focus-visible + span { outline: 2px solid #D4AF37; }
 
-/* การ์ดรถ */
-.car-card {
-  display: flex; flex-direction: column; overflow: hidden; text-align: left;
-  background: #fff; border-radius: 1rem; box-shadow: 0 2px 10px rgba(15,23,42,.08);
-  transition: transform .25s, box-shadow .25s;
-}
-.car-card:hover, .car-card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(168,21,27,.18); }
+.summary { position: sticky; top: 6rem; padding: 2rem; text-align: center; border-radius: 1.5rem; border: 1px solid rgba(255,255,255,.35); background: radial-gradient(120% 80% at 50% 0%, #E01B22 0%, #3D1115 40%, #2B0B0E 100%); box-shadow: 0 30px 55px -22px rgba(60,8,12,.55); color: #fff; }
+.row { display: flex; justify-content: space-between; gap: 1rem; }
+.row dt { color: #94a3b8; }
+.row dd { font-weight: 500; }
+
+/* ---------- การ์ดรถ ---------- */
+.car-card { display: flex; flex-direction: column; overflow: hidden; text-align: left; background: #fff; border: 1px solid #eef2f7; border-radius: 1rem; box-shadow: 0 18px 40px -22px rgba(60,8,12,.3); transition: transform .35s, box-shadow .35s, border-color .35s; }
+.car-card:hover, .car-card:focus-visible { transform: translateY(-6px); border-color: rgba(255,255,255,.55); box-shadow: 0 30px 55px -22px rgba(60,8,12,.4); }
 .car-card.is-reserved img { filter: grayscale(.8); }
 
-.car-photo { position: relative; aspect-ratio: 16 / 10; background: #8f1218; overflow: hidden; }
-.car-photo img { width: 100%; height: 100%; object-fit: cover; }
-.car-photo .fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 600; padding: 1rem; text-align: center; }
-.car-photo img { position: relative; z-index: 1; }
+.car-photo { position: relative; aspect-ratio: 6 / 5; overflow: hidden; background: #3D1115; }
+.car-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.car-photo img.is-contain { object-fit: contain; }
+.car-card:hover .car-photo img { transform: scale(1.06); }
+.car-photo .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; color: #D4AF37; font-weight: 600; }
+.car-photo:has(img.is-contain) .fallback { display: none; }
+.photo-note { position: absolute; z-index: 2; right: .5rem; bottom: .5rem; padding: .1rem .5rem; border-radius: .35rem; background: rgba(0,0,0,.6); color: #fff; font-size: .7rem; }
 
-.badge { position: absolute; z-index: 2; top: .75rem; left: .75rem; padding: .2rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 600; color: #fff; }
-.badge-new { background: #b45309; }
-.badge-free { background: #d6252c; }
-.badge-reserved { background: #475569; }
+/* ป้ายสถานะชิดขวา ไม่ให้บังหัวข้อบนรูปโพสต์ */
+.badge { position: absolute; z-index: 2; top: .75rem; right: .75rem; padding: .3rem .85rem; border-radius: 999px; font-size: .75rem; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.badge-new { background: #2B0B0E; color: #D4AF37; border: 1px solid #D4AF37; }
+.badge-sale { background: #F59E0B; color: #2B0B0E; }
+.badge-free { background: #D4AF37; color: #2B0B0E; }
+.badge-reserved { background: #475569; color: #fff; }
 
-/* รีวิวและจุดเด่น */
-.trust-card { background: #fff; border-radius: 1rem; padding: 1.75rem; text-align: center; border-top: 4px solid #d6252c; box-shadow: 0 2px 10px rgba(15,23,42,.08); }
-.trust-card h3 { font-size: 1.125rem; font-weight: 600; color: #a8151b; margin-top: .75rem; }
-.trust-card p { margin-top: .4rem; font-size: .9rem; color: #64748b; }
-.trust-icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: #d6252c; color: #fff; }
-.trust-icon svg { width: 1.5rem; height: 1.5rem; }
-.review { background: #fff; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 2px 10px rgba(15,23,42,.08); }
-.review .stars { color: #e0a526; letter-spacing: .15em; }
-.review blockquote { margin-top: .5rem; }
-.review figcaption { margin-top: .75rem; font-size: .85rem; color: #64748b; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .75rem; margin-top: .9rem; padding: .9rem 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; font-size: .8rem; color: #475569; }
+.specs > span { display: flex; align-items: center; gap: .5rem; }
+.specs i { width: 1rem; text-align: center; color: #b8942a; }
 
-/* Modal */
-.car-modal { width: min(46rem, calc(100% - 1.5rem)); max-height: 90vh; padding: 0; border: 0; border-radius: 1rem; overflow-y: auto; }
-.car-modal::backdrop { background: rgba(40,4,6,.75); }
-html:has(.car-modal[open]) { overflow: hidden; }
+/* ---------- รับซื้อรถ / รีวิว ---------- */
+.step { padding: 1.5rem; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); transition: border-color .3s, transform .3s; }
+.step:hover { border-color: rgba(255,255,255,.55); transform: translateY(-4px); }
+.step b { color: #D4AF37; font-size: 1.75rem; font-weight: 300; }
+.step h3 { margin-top: .5rem; color: #fff; font-weight: 600; }
+.step p { margin-top: .3rem; color: #cbd5e1; font-size: .875rem; font-weight: 300; }
 
-/* ปุ่มลอย */
-.fab { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; color: #fff; border: 2px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.3); transition: transform .2s; }
+.trust-card { padding: 2rem 1.5rem; text-align: center; }
+.trust-card h3 { margin-top: 1rem; color: #2B0B0E; font-size: 1.1rem; font-weight: 600; }
+.trust-card p { margin-top: .4rem; color: #64748b; font-size: .9rem; }
+.trust-icon { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #2B0B0E; color: #D4AF37; font-size: 1.35rem; }
+
+.rating { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; padding: 2rem; border-radius: 1.5rem; border: 1px solid rgba(255,255,255,.35); background: linear-gradient(135deg, #3D1115, #2B0B0E); }
+@media (min-width: 768px) { .rating { flex-direction: row; } }
+.chip { padding: .3rem .95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #f1e5bd; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 4.5rem 0 8rem; background: #2B0B0E; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,.3); }
+.info-icon { width: 1.25rem; margin-top: .3rem; text-align: center; color: #D4AF37; }
+.social { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); color: #D4AF37; transition: background-color .2s, color .2s; }
+.social:hover { background: #D4AF37; color: #2B0B0E; }
+
+/* ---------- ปุ่มลอย (จอใหญ่) และแถบติดต่อ (มือถือ) ---------- */
+.fab-stack { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; display: none; flex-direction: column; gap: .75rem; }
+.fab { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; font-size: 1.4rem; box-shadow: 0 12px 26px rgba(60,8,12,.35); transition: transform .2s; }
 .fab:hover { transform: scale(1.08); }
-.fab-pulse { animation: pulse-ring 2s infinite; }
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(214,37,44,.6); }
-  70% { box-shadow: 0 0 0 14px rgba(214,37,44,0); }
-  100% { box-shadow: 0 0 0 0 rgba(214,37,44,0); }
+.fab-chat { background: #06c755; color: #fff; }
+.fab-call { background: #F59E0B; color: #2B0B0E; }
+
+.contact-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .65rem .75rem calc(.65rem + env(safe-area-inset-bottom)); background: rgba(60,8,12,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,.3); }
+.contact-bar > * { min-height: 3.1rem; font-size: .95rem; white-space: nowrap; }
+@media (min-width: 640px) {
+  .contact-bar { display: none; }
+  .fab-stack { display: flex; }
+  .site-footer { padding-bottom: 6rem; }
 }
 
-/* ข้อความแจ้งเตือน (popover ทำให้ลอยเหนือ Modal ได้) */
-.toast { position: fixed; inset: auto 1rem 6rem 1rem; margin: 0 auto; width: fit-content; max-width: calc(100% - 2rem); padding: .75rem 1.25rem; border: 1px solid #fff; border-radius: .6rem; background: #6e0b10; color: #fff; text-align: center; }
+/* ---------- Modal ---------- */
+.car-modal { width: min(46rem, calc(100% - 1.25rem)); max-height: 90vh; max-height: 90dvh; padding: 0; border: 0; border-radius: 1.25rem; overflow-y: auto; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+.car-modal::backdrop { background: rgba(60,8,12,.82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+html:has(.car-modal[open]) { overflow: hidden; }
+.car-modal .car-photo { aspect-ratio: auto; height: min(60vh, 30rem); }
+.car-modal .car-photo img { object-fit: contain; }
+.car-modal .badge { right: auto; left: .75rem; top: auto; bottom: .75rem; }
+@media (max-width: 640px) { .car-modal .car-photo { height: auto; aspect-ratio: 6 / 5; } }
+.thumbs { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 1.25rem 0; }
+.thumbs button { flex: 0 0 4.5rem; border: 2px solid transparent; border-radius: .6rem; overflow: hidden; }
+.thumbs button[aria-pressed="true"] { border-color: #D4AF37; }
+
+/* ---------- Scroll Reveal (ซ่อนเฉพาะเมื่อ JavaScript ทำงาน) ---------- */
+.js-reveal .reveal > div { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.js-reveal .reveal.is-visible > div { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  .fab-pulse { animation: none; }
+  html { scroll-behavior: auto; }
+  .js-reveal .reveal > div { opacity: 1; transform: none; transition: none; }
+  .car-photo img { transition: none; }
 }
+
+/* =========================================================
+   สีตามโพสต์ของร้าน (ทับค่าด้านบน)
+   ========================================================= */
+.logo-mark { background: #fff; border-color: #fff; color: #C8101A; }
+.nav-link::after { background: #fff; }
+
+/* ริบบิ้นปลายตัดแบบหัวข้อบนรูปโพสต์ */
+.ribbon { display: inline-block; padding: .1rem 1.8rem .1rem .9rem; background: #fff; color: #C8101A; clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%); }
+
+.guarantee { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.12); color: #fff; }
+.guarantee > span:first-child { color: #FFE08A; }
+.guarantee strong { color: #fff; }
+.stat i { color: #fff; }
+.stat span { color: #ffe4e4; }
+.gold-text { background: none; color: #fff; }
+
+.btn-cta { background: linear-gradient(95deg, #D3141C, #F4511E); color: #fff; }
+header .btn-cta, .hero .btn-cta, .band .btn-cta, .summary .btn-cta, .rating .btn-cta { background: #fff; color: #C8101A; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
+.fab-call { background: linear-gradient(135deg, #D3141C, #F4511E); color: #fff; }
+
+.eyebrow { color: #D3141C; }
+.band .eyebrow { color: #fff; }
+.site-footer .eyebrow, .info-icon { color: #FF9F5A; }
+.section-title { color: #B00C14; }
+.field:focus { border-color: #D3141C; box-shadow: 0 0 0 3px rgba(211,20,28,.18); }
+.pill, .term input:checked + span { background: #C8101A; color: #fff; }
+.term input:focus-visible + span, .range:focus-visible { outline-color: #D3141C; }
+.range::-webkit-slider-runnable-track { background: linear-gradient(90deg, #E01B22 var(--fill), #eadfdd var(--fill)); }
+.range::-webkit-slider-thumb { background: #fff; border-color: #D3141C; }
+.range::-moz-range-progress { background: #E01B22; }
+.range::-moz-range-thumb { background: #fff; border-color: #D3141C; }
+
+.summary { background: linear-gradient(160deg, #E01B22 0%, #B00C14 60%, #8f0a11 100%); border: 0; }
+.summary p, .summary .row dt { color: #ffe4e4; }
+.summary .gold-text { color: #fff; }
+
+.car-card:hover, .car-card:focus-visible { border-color: rgba(211,20,28,.45); }
+.car-photo { background: #8f0a11; }
+.specs i { color: #D3141C; }
+.badge-new { background: #C8101A; color: #fff; border-color: #fff; }
+.badge-sale { background: #FFE08A; color: #8f0a11; }
+
+.band { background: linear-gradient(105deg, #B00C14 0%, #D3141C 55%, #F4631E 100%); }
+.step { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); }
+.step:hover { border-color: #fff; }
+.step b { color: #fff; }
+.step p, .band .section-sub { color: #fff !important; }
+
+.trust-icon { background: linear-gradient(135deg, #D3141C, #F4511E); color: #fff; }
+.trust-card h3 { color: #B00C14; }
+.rating { background: linear-gradient(105deg, #8f0a11, #D3141C); border: 0; }
+.rating .text-gold { color: #FFE08A; }
+.chip { color: #fff; }
+.thumbs button[aria-pressed="true"] { border-color: #D3141C; }
+.ribbon { white-space: nowrap; font-size: min(1em, 7.4vw); }
+@media (max-width: 767px) { .hero { --hero-mid: 55%; --hero-end: .45; } }
